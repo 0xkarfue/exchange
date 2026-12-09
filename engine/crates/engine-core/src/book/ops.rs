@@ -61,6 +61,28 @@ impl OrderBook {
 
         Ok(order)
     }
+
+    pub fn best_order_on(&self, side: Side) -> Option<Order> {
+        let level = match side {
+            Side::Buy => self.bids.last_key_value(),
+            Side::Sell => self.asks.first_key_value(),
+        };
+
+        let (_, queue) = level?;
+        let id = queue.front()?;
+        self.orders.get(id).copied()
+    }
+
+    pub fn reduce(&mut self, id: OrderId, amount: Quantity) -> Result<(), BookError> {
+        let order = self.orders.get_mut(&id).ok_or(BookError::OrderNotFound)?;
+        let left = order
+            .remaining
+            .0
+            .checked_sub(amount.0)
+            .ok_or(BookError::InvalidOrder)?;
+        order.remaining = Quantity(left);
+        Ok(())
+    }
 }
 
 impl OrderBooks {

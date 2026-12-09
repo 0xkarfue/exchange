@@ -131,3 +131,5 @@ pids/
 .LSOverride
 Thumbs.db
 Desktop.ini
+
+docs/
