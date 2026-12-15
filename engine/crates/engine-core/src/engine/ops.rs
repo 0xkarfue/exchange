@@ -424,7 +424,7 @@ impl Engine {
             };
 
             let quote_fee = quote_amount.checked_mul(seller_bps).expect("fee math") / 10_000;
-            let base_fee = quote_amount.checked_mul(buyer_bps).expect("fee math") / 10_000;
+            let base_fee = base_amount.checked_mul(buyer_bps).expect("fee math") / 10_000;
 
             let quote_moves =
                 self.settle_leg(buyer, seller, market.quote_asset, quote_amount, quote_fee);
