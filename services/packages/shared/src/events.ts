@@ -118,7 +118,7 @@ export type Event =
   | { Rejected: Rejected };
 
 
-  export interface SequencedEvent {
+export interface SequencedEvent {
   seq: Sequence;
   event: Event;
 }

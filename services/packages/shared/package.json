@@ -1,11 +1,10 @@
 {
-  "name": "@exchange/db-writer",
+  "name": "@services/shared",
   "module": "index.ts",
   "type": "module",
   "private": true,
   "scripts": {
-    "typecheck": "bun check",
-    "start": "bun run src/main.ts"
+    "typecheck": "bun check"
   },
   "devDependencies": {
     "@types/bun": "latest"
@@ -13,7 +12,9 @@
   "peerDependencies": {
     "typescript": "^7"
   },
-   "dependencies": {
-    "@exchange/shared": "workspace:*"
+  "dependencies": {
+    "@types/pg": "^8.23.1",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
   }
 }

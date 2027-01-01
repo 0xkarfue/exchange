@@ -1,16 +1,22 @@
+
+/*
+    The DB writer needs a Redis connection to consume engine events.
+    Function connectRedis() initializes the connection and verifies it with a PING health check.
+    Function closeRedis() closes the connection when the service shuts down.
+    Redis client is configured to reconnect automatically if the connection drops.
+*/
+
 import { RedisClient } from "bun";
 import { REDIS_URL } from "./env";
 
 const redis = new RedisClient(REDIS_URL, {
     connectionTimeout: 5_000,
-
-    //bun handle reconnection here
     autoReconnect: true,
     maxRetries: 10,
-});
+})
 
 redis.onconnect = () => {
-    console.info("[redis] Connected successfully");
+    console.log("[redis] Connected Successfully");
 };
 
 redis.onclose = (error) => {
@@ -19,17 +25,14 @@ redis.onclose = (error) => {
     } else {
         console.warn("[redis] Connection closed");
     }
-};
+}
 
 export async function connectRedis(): Promise<void> {
     try {
         await redis.connect();
-
         await redis.send("PING", []);
-
-        console.info("[redis] Health check passed");
+        console.log("[redis] Health check passed");
     } catch (error) {
-
         console.error("[redis] Initial connection failed:");
 
         redis.close();
@@ -40,10 +43,7 @@ export async function connectRedis(): Promise<void> {
     }
 }
 
-
 export function closeRedis(): void {
     console.info("[redis] Closing connection");
     redis.close();
 }
-
-export { redis };

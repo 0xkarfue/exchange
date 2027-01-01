@@ -1,27 +1,16 @@
 {
-  "name": "services",
+  "name": "@services",
   "module": "index.ts",
   "type": "module",
   "private": true,
-  "workspaces": [
-    "shared",
-    "db-writer"
-  ],
+  "workspaces": ["packages/*"],
   "scripts": {
-    "typecheck": "bun check",
-    "migrate": "node-pg-migrate"
+    "typecheck": "bun check"
   },
   "devDependencies": {
-    "@types/bun": "latest",
-    "@types/pg": "^8.23.1",
-    "add": "^2.0.9",
-    "node-pg-migrate": "^9.0.1"
+    "@types/bun": "latest"
   },
   "peerDependencies": {
     "typescript": "^7"
-  },
-  "dependencies": {
-    "dotenv": "^18.0.10",
-    "pg": "^8.23.1"
   }
 }
